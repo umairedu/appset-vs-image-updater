@@ -1,0 +1,11 @@
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      # The registry is a NodePort service. Mapping the same port to the host
+      # means "localhost:30500" is the same registry for docker push on the
+      # host and for image pulls on the node.
+      - containerPort: 30500
+        hostPort: 30500
+        listenAddress: 127.0.0.1

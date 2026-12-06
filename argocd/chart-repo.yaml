@@ -1,0 +1,15 @@
+# The chart is pushed to the lab registry as an OCI artifact, so Argo CD
+# needs no git repository for the walkthrough.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: lab-charts
+  namespace: argocd
+  labels:
+    argocd.argoproj.io/secret-type: repository
+stringData:
+  type: helm
+  name: lab-charts
+  url: registry.registry.svc.cluster.local:5000/charts
+  enableOCI: "true"
+  insecureOCIForceHttp: "true"

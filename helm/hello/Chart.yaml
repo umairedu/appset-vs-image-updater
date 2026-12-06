@@ -1,0 +1,4 @@
+apiVersion: v2
+name: hello
+description: One Deployment with the image in values, like most service charts.
+version: 0.1.0

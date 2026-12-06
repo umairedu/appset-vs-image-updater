@@ -1,0 +1,12 @@
+config:
+  log.level: debug
+  registries:
+    # Image names say localhost:30500 because that is what the node pulls
+    # from. From inside a pod the same registry is reached by service name.
+    - name: local
+      prefix: localhost:30500
+      api_url: http://registry.registry.svc.cluster.local:5000
+      insecure: true
+      default: true
+  # The default is 2m. Short, so the walkthrough doesn't mean waiting.
+  interval: 15s
