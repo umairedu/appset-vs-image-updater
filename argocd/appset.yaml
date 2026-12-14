@@ -1,0 +1,42 @@
+# One Application per environment from the same chart. uat syncs on its own,
+# prod waits for someone to press Sync.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: hello
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - env: uat
+            autoSync: true
+          - env: prod
+            autoSync: false
+  template:
+    metadata:
+      name: "{{ .env }}-hello"
+    spec:
+      project: default
+      source:
+        repoURL: registry.registry.svc.cluster.local:5000/charts
+        chart: hello
+        targetRevision: 0.1.0
+        helm:
+          releaseName: hello
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: "{{ .env }}"
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
+  templatePatch: |
+    {{- if .autoSync }}
+    spec:
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+    {{- end }}

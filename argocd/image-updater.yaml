@@ -1,0 +1,25 @@
+# Image Updater 1.x is configured with this resource, not with annotations
+# on the Applications.
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: hello
+  namespace: argocd
+spec:
+  commonUpdateSettings:
+    updateStrategy: newest-build
+    # CI build numbers only. "latest" and commit hashes are never picked.
+    allowTags: "regexp:^[0-9]+$"
+  writeBackConfig:
+    # Writes image.tag as a Helm parameter on the Application. Nothing is
+    # pushed to git, so the deploy key can stay read-only.
+    method: argocd
+  applicationRefs:
+    - namePattern: "*-hello"
+      images:
+        - alias: hello
+          imageName: localhost:30500/hello
+          manifestTargets:
+            helm:
+              name: image.repository
+              tag: image.tag
