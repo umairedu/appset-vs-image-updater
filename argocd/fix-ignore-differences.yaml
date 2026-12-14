@@ -1,0 +1,7 @@
+# The ApplicationSet keeps updating Applications from the template, but
+# leaves the Helm parameters alone.
+spec:
+  ignoreApplicationDifferences:
+    - jsonPointers:
+        - /spec/source/helm/parameters
+  syncPolicy: null

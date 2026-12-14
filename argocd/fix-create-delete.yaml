@@ -1,0 +1,8 @@
+# The ApplicationSet may create and delete Applications, but never updates
+# one that exists. Whatever Image Updater writes stays.
+# Cost: a change to the template below doesn't reach existing Applications
+# until they are recreated, or until this is set back to "sync" for a moment.
+spec:
+  syncPolicy:
+    applicationsSync: create-delete
+  ignoreApplicationDifferences: null
