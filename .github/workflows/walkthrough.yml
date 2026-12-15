@@ -1,0 +1,25 @@
+name: walkthrough
+
+# Runs the README steps on kind, once per fix.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kind:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        fix: [create-delete, ignore-differences]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: ./steps/1-cluster.sh
+      - run: ./steps/2-revert.sh
+      - run: ./appset-churn.sh 5m --context kind-tags
+      - run: ./steps/3-fix.sh ${{ matrix.fix }}
+      - run: ./steps/4-template-change.sh
